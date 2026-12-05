@@ -189,6 +189,40 @@
   .stack { display: flex; flex-direction: column; gap: .6rem; }
   .garland { text-align: center; font-size: 1.6rem; letter-spacing: .35em; margin: 0; }
   footer { text-align: center; font: 700 1.6rem/1.2 var(--display); color: var(--gold); text-shadow: 0 2px 0 var(--bg-deep); }
+
+  .center { text-align: center; }
+  .budget { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; padding: .5rem 0 .25rem; }
+  .pricetag {
+    position: relative; min-width: 8.5rem; text-align: center;
+    background: var(--paper); color: var(--ink);
+    border: 3px solid var(--gold); border-radius: 14px;
+    padding: 1.1rem 1.1rem .7rem;
+    box-shadow: 0 6px 0 rgba(0,0,0,.2);
+    transform: rotate(-3deg);
+  }
+  .pricetag:nth-child(2) { transform: rotate(3deg); }
+  .pricetag::before {
+    content: ""; position: absolute; top: .35rem; left: 50%; margin-left: -.3rem;
+    width: .6rem; height: .6rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold);
+  }
+  .pricetag span { display: block; font-size: .85rem; font-weight: 700; }
+  .pricetag b { display: block; font: 700 2.6rem/1.05 var(--display); color: var(--berry); }
+  .tag.price { background: var(--gold); }
+  .hint { margin: 0; font-size: .9rem; color: var(--muted); font-style: italic; }
+  .callout {
+    background: var(--gold); color: var(--ink);
+    border: 3px dashed var(--bg-deep); border-radius: 14px;
+    padding: .8rem 1rem; font-size: 1.05rem;
+    box-shadow: 0 4px 0 rgba(0,0,0,.18);
+  }
+  .ribbon {
+    background: var(--pine); color: #fff;
+    border: 2px dashed var(--gold); border-radius: 14px;
+    padding: .6rem 1rem; text-align: center;
+    font: 700 1.3rem/1.25 var(--display);
+    transform: rotate(-1deg);
+    box-shadow: 0 4px 0 rgba(0,0,0,.2);
+  }
 </style>
 </head>
 <body>
@@ -341,7 +375,6 @@
     var d = state.data, me = d.me;
     var byName = function (a, b) { return a.name.localeCompare(b.name, "nl"); };
     var kids = d.people.filter(function (p) { return p.kind === "child"; }).sort(byName);
-    var others = d.people.filter(function (p) { return p.kind === "adult" && p.id !== me.id; }).sort(byName);
 
     var header = el("header", null, [
       el("span", { class: "eyebrow", text: "Kerst 2026" }),
@@ -360,8 +393,10 @@
         lots.appendChild(el("div", { class: "card lot" }, [
           el("div", { class: "row" }, [
             el("p", { class: "lot-name", text: p.name }),
-            el("span", { class: "tag " + p.kind, text: p.kind === "child" ? "🧒 kind" : "🎅 volwassene" })
+            el("span", { class: "tag " + p.kind, text: p.kind === "child" ? "🧒 kind" : "🎅 volwassene" }),
+            el("span", { class: "tag price", text: p.kind === "child" ? "richtbedrag € 30" : "richtbedrag € 40" })
           ]),
+          p.kind === "child" ? el("p", { class: "hint", text: "Het lijstje is een hulpje, geen verplichting. Eigen idee? Doen!" }) : null,
           wishList(p.id, false)
         ]));
       });
@@ -369,28 +404,36 @@
         onclick: function () { state.revealed = false; render(); } }));
     }
 
+    var budget = el("section", null, [
+      el("h2", { text: "💰 Richtbedrag" }),
+      el("div", { class: "budget" }, [
+        el("div", { class: "pricetag" }, [el("span", { text: "🎅 per volwassene" }), el("b", { text: "€ 40" })]),
+        el("div", { class: "pricetag" }, [el("span", { text: "🧸 per kind" }), el("b", { text: "€ 30" })])
+      ]),
+      el("p", { class: "center", text: "Een richtlijn, geen wet. De elfjes controleren geen kasticketjes." })
+    ]);
+
     var mine = el("section", null, [
       el("h2", { text: "📜 Mijn verlanglijstje" }),
-      el("p", { text: "Wie jou getrokken heeft, ziet dit lijstje. Een link plakken mag ook." }),
+      el("p", { text: "Alleen wie jou getrokken heeft, ziet dit lijstje. Een link plakken mag ook." }),
       el("div", { class: "card" }, [wishList(me.id, true), addForm(me.id)])
     ]);
 
     var kidSec = el("section", null, [
       el("h2", { text: "🧸 Lijstjes van de kinderen" }),
-      el("p", { text: "Alfabetisch gerangschikt. De Kerstman heeft geen lievelingetjes. Elke volwassene kan deze lijstjes aanvullen." }),
+      el("div", { class: "callout" }, [
+        el("b", { text: "💡 De lijstjes zijn optioneel!" }),
+        el("span", { text: " Heb je zelf een leuk idee? Zeker doen. Een verrassing is ook een cadeau." })
+      ]),
+      el("p", { text: "Elke volwassene kan deze lijstjes aanvullen." }),
+      el("div", { class: "ribbon", text: "🎅 Alfabetisch gerangschikt: de Kerstman heeft geen lievelingetjes. Klachten over de volgorde gaan naar de Noordpool! ❄️" }),
       el("div", { class: "stack" }, kids.map(function (k) { return fold(k, true); }))
-    ]);
-
-    var otherSec = el("section", null, [
-      el("h2", { text: "⭐ Lijstjes van de anderen" }),
-      el("p", { text: "Alfabetisch. Klachten over de volgorde gaan naar de Noordpool." }),
-      el("div", { class: "stack" }, others.map(function (p) { return fold(p, false); }))
     ]);
 
     // Keep what was typed but not yet sent.
     var drafts = {};
     Array.prototype.forEach.call(app.querySelectorAll("form.add input"), function (i) { if (i.value) drafts[i.id] = i.value; });
-    app.replaceChildren(header, lots, mine, kidSec, otherSec, el("footer", { text: "🎄 Vrolijk kerstfeest! 🎄" }));
+    app.replaceChildren(header, budget, lots, mine, kidSec, el("footer", { text: "🎄 Vrolijk kerstfeest! 🎄" }));
     Object.keys(drafts).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = drafts[id]; });
   }
 
