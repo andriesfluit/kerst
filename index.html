@@ -248,8 +248,9 @@
 
   function render() {
     var d = state.data, me = d.me;
-    var kids = d.people.filter(function (p) { return p.kind === "child"; });
-    var others = d.people.filter(function (p) { return p.kind === "adult" && p.id !== me.id; });
+    var byName = function (a, b) { return a.name.localeCompare(b.name, "nl"); };
+    var kids = d.people.filter(function (p) { return p.kind === "child"; }).sort(byName);
+    var others = d.people.filter(function (p) { return p.kind === "adult" && p.id !== me.id; }).sort(byName);
 
     var header = el("header", null, [
       el("span", { class: "eyebrow", text: "Kerst 2026" }),
