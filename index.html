@@ -377,12 +377,13 @@
 
     var kidSec = el("section", null, [
       el("h2", { text: "🧸 Lijstjes van de kinderen" }),
-      el("p", { text: "Elke volwassene kan deze lijstjes aanvullen." }),
+      el("p", { text: "Alfabetisch gerangschikt. De Kerstman heeft geen lievelingetjes. Elke volwassene kan deze lijstjes aanvullen." }),
       el("div", { class: "stack" }, kids.map(function (k) { return fold(k, true); }))
     ]);
 
     var otherSec = el("section", null, [
       el("h2", { text: "⭐ Lijstjes van de anderen" }),
+      el("p", { text: "Alfabetisch. Klachten over de volgorde gaan naar de Noordpool." }),
       el("div", { class: "stack" }, others.map(function (p) { return fold(p, false); }))
     ]);
 
