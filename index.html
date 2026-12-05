@@ -8,87 +8,144 @@
 <title>Kerstlootjes 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Figtree:wght@400;500;600&display=swap">
 <style>
-  /* Layout: one narrow column, like a stack of paper lots on a table. */
+  /* Layout: one narrow column of gift tags on a red Christmas night, lights on top, snow falling. */
   :root {
-    --bg: #f3f1ea;
-    --paper: #fffdf8;
-    --ink: #1d2a24;
-    --muted: #5f6b64;
-    --line: #dcd8cb;
-    --pine: #1f4d3a;
+    --bg: #9c1722;
+    --bg-deep: #6f0d17;
+    --on-bg: #fff6e0;
+    --on-bg-muted: #ffd9c2;
+    --paper: #fffaf0;
+    --ink: #2a1a14;
+    --muted: #6d5a50;
+    --line: #ead9bd;
+    --pine: #136b3b;
     --pine-ink: #ffffff;
-    --berry: #a8302b;
-    --tag-child: #e6efe2;
-    --tag-adult: #f1e6d6;
-    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --berry: #c2202c;
+    --gold: #ffcf4d;
+    --tag-child: #d9f0dc;
+    --tag-adult: #ffe6b8;
+    --display: "Mountains of Christmas", "Comic Sans MS", cursive;
     --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121a16;
-      --paper: #1b2620;
-      --ink: #eef0ea;
-      --muted: #a3ada6;
-      --line: #32403a;
-      --pine: #7fc4a2;
-      --pine-ink: #0e1713;
-      --berry: #f08a80;
-      --tag-child: #24382d;
-      --tag-adult: #3a3226;
-      color-scheme: dark;
-    }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    color: var(--on-bg);
     font: 400 1rem/1.5 var(--body);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12px 12px, rgba(255,255,255,.16) 2px, transparent 3px),
+      radial-gradient(circle at 42px 46px, rgba(255,255,255,.10) 3px, transparent 4px),
+      linear-gradient(var(--bg), var(--bg-deep));
+    background-size: 60px 60px, 60px 60px, 100% 100%;
+    background-attachment: scroll, scroll, fixed;
+    min-height: 100vh;
   }
+
+  /* String of lights */
+  .lights {
+    display: flex; justify-content: space-around; align-items: flex-start;
+    height: 34px; padding: 0 6px; overflow: hidden;
+    border-top: 3px solid #1b3a25;
+    position: relative; z-index: 2;
+  }
+  .lights span {
+    width: 12px; height: 18px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    margin-top: 4px; flex: none;
+    background: var(--c); box-shadow: 0 0 10px 3px var(--c);
+    animation: twinkle 1.6s ease-in-out infinite alternate;
+    position: relative;
+  }
+  .lights span::before {
+    content: ""; position: absolute; top: -5px; left: 3px; width: 6px; height: 6px;
+    background: #1b3a25; border-radius: 2px;
+  }
+  .lights span:nth-child(4n+1) { --c: #ff4d4d; animation-delay: 0s; }
+  .lights span:nth-child(4n+2) { --c: #ffd23f; animation-delay: .4s; }
+  .lights span:nth-child(4n+3) { --c: #4de08a; animation-delay: .8s; }
+  .lights span:nth-child(4n+4) { --c: #6fb8ff; animation-delay: 1.2s; }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+
+  /* Snow */
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .snow i {
+    position: absolute; top: -2rem; font-style: normal; color: #fff; opacity: .8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+    to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }
+    .lights span { animation: none; }
+  }
+
   main {
+    position: relative; z-index: 1;
     max-width: 38rem;
     margin: 0 auto;
-    padding: 2rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px, env(safe-area-inset-left, 0px));
+    padding: 1.25rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px, env(safe-area-inset-left, 0px));
     display: flex;
     flex-direction: column;
     gap: 2rem;
   }
-  header p { margin: 0; color: var(--muted); }
-  .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--berry); font-weight: 600; }
-  h1 { font: 700 2.2rem/1.1 var(--display); margin: .25rem 0 .5rem; text-wrap: balance; }
-  h2 { font: 700 1.35rem/1.2 var(--display); margin: 0 0 .25rem; }
+  header { text-align: center; }
+  header p { margin: 0; color: var(--on-bg-muted); }
+  .eyebrow {
+    display: inline-block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--bg-deep); background: var(--gold); font-weight: 700;
+    padding: .2rem .8rem; border-radius: 99px; transform: rotate(-2deg);
+  }
+  h1 {
+    font: 700 3rem/1.05 var(--display); margin: .6rem 0 .5rem; text-wrap: balance;
+    color: var(--on-bg); text-shadow: 0 3px 0 var(--bg-deep), 0 0 18px rgba(255,207,77,.55);
+  }
+  h2 {
+    font: 700 1.9rem/1.15 var(--display); margin: 0 0 .1rem;
+    color: var(--gold); text-shadow: 0 2px 0 var(--bg-deep);
+  }
   section { display: flex; flex-direction: column; gap: .75rem; }
-  section > p { margin: 0; color: var(--muted); }
+  section > p { margin: 0; color: var(--on-bg-muted); }
 
   .card {
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    color: var(--ink);
+    border: 3px solid var(--gold);
+    border-radius: 14px;
     padding: 1rem;
     display: flex;
     flex-direction: column;
     gap: .75rem;
     min-width: 0;
+    box-shadow: 0 6px 0 rgba(0,0,0,.18);
   }
-  .lot { border-style: dashed; border-width: 2px; border-color: var(--pine); }
-  .lot-name { font: 700 1.7rem/1.1 var(--display); margin: 0; }
-  .row { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
-  .tag { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; }
+  /* Candy cane edge on the lots */
+  .lot {
+    border: 8px solid transparent;
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      repeating-linear-gradient(45deg, #d91f2e 0 10px, #ffffff 10px 20px) border-box;
+  }
+  .lot-name { font: 700 2.4rem/1.05 var(--display); margin: 0; color: var(--berry); }
+  .row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+  .tag { font-size: .75rem; font-weight: 700; padding: .15rem .6rem; border-radius: 99px; color: var(--ink); }
   .tag.child { background: var(--tag-child); }
   .tag.adult { background: var(--tag-adult); }
 
   ul.wishes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   ul.wishes li {
     display: flex; align-items: flex-start; gap: .5rem;
-    padding: .5rem 0; border-top: 1px solid var(--line);
+    padding: .5rem 0; border-top: 2px dotted var(--line);
   }
   ul.wishes li:first-child { border-top: 0; }
+  ul.wishes li::before { content: "🎁"; flex: none; }
   .wish { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .wish a { color: var(--pine); font-weight: 600; text-underline-offset: 2px; }
+  .wish a { color: var(--pine); font-weight: 700; text-underline-offset: 2px; }
   .wish small { display: block; color: var(--muted); font-size: .8rem; }
   .empty { color: var(--muted); font-style: italic; margin: 0; }
 
@@ -96,38 +153,51 @@
   form.add .fields { display: flex; gap: .5rem; flex-wrap: wrap; }
   form.add input {
     flex: 1 1 12rem; min-width: 0;
-    font: inherit; color: inherit;
-    background: var(--bg);
-    border: 1px solid var(--line); border-radius: 8px;
+    font: inherit; color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--line); border-radius: 10px;
     padding: .6rem .7rem;
   }
   button {
-    font: 600 1rem var(--body);
-    border-radius: 8px; border: 1px solid transparent;
-    padding: .6rem 1rem; cursor: pointer;
+    font: 700 1rem var(--body);
+    border-radius: 99px; border: 2px solid transparent;
+    padding: .65rem 1.2rem; cursor: pointer;
   }
-  button.primary { background: var(--pine); color: var(--pine-ink); }
-  button.ghost { background: transparent; color: var(--muted); border-color: var(--line); padding: .25rem .6rem; font-size: .85rem; font-weight: 500; }
+  button.primary {
+    background: var(--pine); color: var(--pine-ink);
+    border-color: var(--gold); box-shadow: 0 4px 0 rgba(0,0,0,.25);
+  }
+  button.primary:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  button.ghost { background: #fff; color: var(--muted); border-color: var(--line); padding: .2rem .7rem; font-size: .85rem; font-weight: 500; }
   button:disabled { opacity: .55; cursor: default; }
-  button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--berry); outline-offset: 2px; }
-  .reveal { align-self: flex-start; }
+  button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .reveal { align-self: center; font-size: 1.1rem; }
   .error { color: var(--berry); font-size: .9rem; margin: 0; }
+  header .error { color: var(--ink); background: var(--gold); padding: .6rem .9rem; border-radius: 12px; font-size: 1rem; font-weight: 600; }
 
-  details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  details {
+    background: var(--paper); color: var(--ink);
+    border: 3px solid var(--gold); border-radius: 14px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.18);
+  }
   summary {
-    cursor: pointer; padding: .8rem 1rem; font-weight: 600;
+    cursor: pointer; padding: .8rem 1rem; font-weight: 700;
     display: flex; justify-content: space-between; gap: 1rem; align-items: center;
   }
   summary .count { color: var(--muted); font-weight: 400; font-size: .9rem; }
   details .inner { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: .75rem; }
-  .stack { display: flex; flex-direction: column; gap: .5rem; }
+  .stack { display: flex; flex-direction: column; gap: .6rem; }
+  .garland { text-align: center; font-size: 1.6rem; letter-spacing: .35em; margin: 0; }
+  footer { text-align: center; font: 700 1.6rem/1.2 var(--display); color: var(--gold); text-shadow: 0 2px 0 var(--bg-deep); }
 </style>
 </head>
 <body>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <main id="app">
   <header>
     <span class="eyebrow">Kerst 2026</span>
-    <h1>Kerstlootjes</h1>
+    <h1>🎄 Kerstlootjes 🎄</h1>
     <p id="status">Even laden…</p>
   </header>
 </main>
@@ -137,6 +207,27 @@
   "use strict";
   var API = "https://zrktnijctbipqmyecpro.supabase.co/rest/v1/rpc/";
   var KEY = "sb_publishable_jS7RgpJ_SrIKvy3t4lNQ1g_J5KGFIZi";
+
+
+  // Decorations: a string of lights and falling snow.
+  (function () {
+    var lights = document.getElementById("lights");
+    var n = Math.max(8, Math.min(28, Math.floor(window.innerWidth / 34)));
+    for (var i = 0; i < n; i++) lights.appendChild(document.createElement("span"));
+    var snow = document.getElementById("snow");
+    var flakes = ["❄", "❅", "❆", "•"];
+    for (var j = 0; j < 36; j++) {
+      var f = document.createElement("i");
+      f.textContent = flakes[j % flakes.length];
+      f.style.left = (Math.random() * 100) + "%";
+      f.style.fontSize = (0.6 + Math.random() * 1.1) + "rem";
+      f.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+      f.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      f.style.animationDuration = (7 + Math.random() * 9) + "s";
+      f.style.animationDelay = (-Math.random() * 16) + "s";
+      snow.appendChild(f);
+    }
+  })();
 
   var token = (location.hash || "").replace(/^#/, "").replace(/^k=/, "").trim();
   var app = document.getElementById("app");
@@ -254,21 +345,22 @@
 
     var header = el("header", null, [
       el("span", { class: "eyebrow", text: "Kerst 2026" }),
-      el("h1", { text: "Dag " + me.name }),
+      el("h1", { text: "🎅 Ho ho ho, " + me.name + "!" }),
+      el("p", { class: "garland", text: "🎄⭐🎁⭐🎄" }),
       el("p", { id: "status", text: "Dit is jouw persoonlijke pagina. Deel deze link met niemand." })
     ]);
 
-    var lots = el("section", null, [el("h2", { text: "Jouw lootjes" })]);
+    var lots = el("section", null, [el("h2", { text: "🎁 Jouw lootjes" })]);
     if (!state.revealed) {
       lots.appendChild(el("p", { text: "Kijkt er niemand mee over je schouder?" }));
-      lots.appendChild(el("button", { class: "primary reveal", type: "button", text: "Toon mijn lootjes",
+      lots.appendChild(el("button", { class: "primary reveal", type: "button", text: "🎁 Pak mijn lootjes uit",
         onclick: function () { state.revealed = true; render(); } }));
     } else {
       d.draws.forEach(function (p) {
         lots.appendChild(el("div", { class: "card lot" }, [
           el("div", { class: "row" }, [
             el("p", { class: "lot-name", text: p.name }),
-            el("span", { class: "tag " + p.kind, text: p.kind === "child" ? "kind" : "volwassene" })
+            el("span", { class: "tag " + p.kind, text: p.kind === "child" ? "🧒 kind" : "🎅 volwassene" })
           ]),
           wishList(p.id, false)
         ]));
@@ -278,26 +370,26 @@
     }
 
     var mine = el("section", null, [
-      el("h2", { text: "Mijn verlanglijstje" }),
+      el("h2", { text: "📜 Mijn verlanglijstje" }),
       el("p", { text: "Wie jou getrokken heeft, ziet dit lijstje. Een link plakken mag ook." }),
       el("div", { class: "card" }, [wishList(me.id, true), addForm(me.id)])
     ]);
 
     var kidSec = el("section", null, [
-      el("h2", { text: "Lijstjes van de kinderen" }),
+      el("h2", { text: "🧸 Lijstjes van de kinderen" }),
       el("p", { text: "Elke volwassene kan deze lijstjes aanvullen." }),
       el("div", { class: "stack" }, kids.map(function (k) { return fold(k, true); }))
     ]);
 
     var otherSec = el("section", null, [
-      el("h2", { text: "Lijstjes van de anderen" }),
+      el("h2", { text: "⭐ Lijstjes van de anderen" }),
       el("div", { class: "stack" }, others.map(function (p) { return fold(p, false); }))
     ]);
 
     // Keep what was typed but not yet sent.
     var drafts = {};
     Array.prototype.forEach.call(app.querySelectorAll("form.add input"), function (i) { if (i.value) drafts[i.id] = i.value; });
-    app.replaceChildren(header, lots, mine, kidSec, otherSec);
+    app.replaceChildren(header, lots, mine, kidSec, otherSec, el("footer", { text: "🎄 Vrolijk kerstfeest! 🎄" }));
     Object.keys(drafts).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = drafts[id]; });
   }
 
