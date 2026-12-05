@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Kerstlootjes 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one narrow column, like a stack of paper lots on a table. */
+  :root {
+    --bg: #f3f1ea;
+    --paper: #fffdf8;
+    --ink: #1d2a24;
+    --muted: #5f6b64;
+    --line: #dcd8cb;
+    --pine: #1f4d3a;
+    --pine-ink: #ffffff;
+    --berry: #a8302b;
+    --tag-child: #e6efe2;
+    --tag-adult: #f1e6d6;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121a16;
+      --paper: #1b2620;
+      --ink: #eef0ea;
+      --muted: #a3ada6;
+      --line: #32403a;
+      --pine: #7fc4a2;
+      --pine-ink: #0e1713;
+      --berry: #f08a80;
+      --tag-child: #24382d;
+      --tag-adult: #3a3226;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.5 var(--body);
+  }
+  main {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 2rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px, env(safe-area-inset-left, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  header p { margin: 0; color: var(--muted); }
+  .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--berry); font-weight: 600; }
+  h1 { font: 700 2.2rem/1.1 var(--display); margin: .25rem 0 .5rem; text-wrap: balance; }
+  h2 { font: 700 1.35rem/1.2 var(--display); margin: 0 0 .25rem; }
+  section { display: flex; flex-direction: column; gap: .75rem; }
+  section > p { margin: 0; color: var(--muted); }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0;
+  }
+  .lot { border-style: dashed; border-width: 2px; border-color: var(--pine); }
+  .lot-name { font: 700 1.7rem/1.1 var(--display); margin: 0; }
+  .row { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .tag { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; }
+  .tag.child { background: var(--tag-child); }
+  .tag.adult { background: var(--tag-adult); }
+
+  ul.wishes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  ul.wishes li {
+    display: flex; align-items: flex-start; gap: .5rem;
+    padding: .5rem 0; border-top: 1px solid var(--line);
+  }
+  ul.wishes li:first-child { border-top: 0; }
+  .wish { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .wish a { color: var(--pine); font-weight: 600; text-underline-offset: 2px; }
+  .wish small { display: block; color: var(--muted); font-size: .8rem; }
+  .empty { color: var(--muted); font-style: italic; margin: 0; }
+
+  form.add { display: flex; flex-direction: column; gap: .5rem; }
+  form.add .fields { display: flex; gap: .5rem; flex-wrap: wrap; }
+  form.add input {
+    flex: 1 1 12rem; min-width: 0;
+    font: inherit; color: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: .6rem .7rem;
+  }
+  button {
+    font: 600 1rem var(--body);
+    border-radius: 8px; border: 1px solid transparent;
+    padding: .6rem 1rem; cursor: pointer;
+  }
+  button.primary { background: var(--pine); color: var(--pine-ink); }
+  button.ghost { background: transparent; color: var(--muted); border-color: var(--line); padding: .25rem .6rem; font-size: .85rem; font-weight: 500; }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--berry); outline-offset: 2px; }
+  .reveal { align-self: flex-start; }
+  .error { color: var(--berry); font-size: .9rem; margin: 0; }
+
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  summary {
+    cursor: pointer; padding: .8rem 1rem; font-weight: 600;
+    display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  }
+  summary .count { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  details .inner { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: .75rem; }
+  .stack { display: flex; flex-direction: column; gap: .5rem; }
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <span class="eyebrow">Kerst 2026</span>
+    <h1>Kerstlootjes</h1>
+    <p id="status">Even laden…</p>
+  </header>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://zrktnijctbipqmyecpro.supabase.co/rest/v1/rpc/";
+  var KEY = "sb_publishable_jS7RgpJ_SrIKvy3t4lNQ1g_J5KGFIZi";
+
+  var token = (location.hash || "").replace(/^#/, "").replace(/^k=/, "").trim();
+  var app = document.getElementById("app");
+  var state = { data: null, revealed: false, open: {} };
+
+  function rpc(fn, body) {
+    return fetch(API + fn, {
+      method: "POST",
+      headers: { "apikey": KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var json = null;
+        try { json = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) {
+          throw new Error((json && json.message) || "Er ging iets mis. Probeer het opnieuw.");
+        }
+        return json;
+      });
+    });
+  }
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), attrs[k]);
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  function wishesOf(personId) {
+    return state.data.wishes.filter(function (w) { return w.person_id === personId; });
+  }
+
+  function wishList(personId, editable) {
+    var items = wishesOf(personId);
+    if (!items.length) {
+      return el("p", { class: "empty", text: "Nog geen wensen." });
+    }
+    return el("ul", { class: "wishes" }, items.map(function (w) {
+      var url = safeUrl(w.url);
+      var body = el("div", { class: "wish" });
+      if (url) {
+        body.appendChild(el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: w.title }));
+        body.appendChild(el("small", { text: hostOf(url) }));
+      } else {
+        body.textContent = w.title;
+      }
+      var del = editable ? el("button", {
+        class: "ghost", type: "button", text: "Verwijder",
+        "aria-label": "Verwijder " + w.title,
+        onclick: function (ev) {
+          ev.currentTarget.disabled = true;
+          rpc("kerst_delete_wish", { p_token: token, p_wish_id: w.id }).then(load).catch(function (e) {
+            showError(e.message);
+          });
+        }
+      }) : null;
+      return el("li", null, [body, del]);
+    }));
+  }
+
+  function addForm(personId) {
+    var title = el("input", { type: "text", id: "t" + personId, placeholder: "Wat? (bv. boek, puzzel)", maxlength: "200", "aria-label": "Wens" });
+    var url = el("input", { type: "text", id: "u" + personId, inputmode: "url", placeholder: "Link (optioneel)", maxlength: "2000", "aria-label": "Link" });
+    var err = el("p", { class: "error", role: "alert" });
+    err.hidden = true;
+    var btn = el("button", { class: "primary", type: "submit", text: "Voeg toe" });
+    var form = el("form", { class: "add", onsubmit: function (ev) {
+      ev.preventDefault();
+      var t = title.value.trim(), u = url.value.trim();
+      // A pasted link in the first field counts as the link.
+      if (!u && /^(https?:\/\/|www\.)\S+$/i.test(t)) { u = t; t = ""; }
+      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+      if (!t && u) t = hostOf(u) || u;
+      if (!t) { err.textContent = "Vul een wens of een link in."; err.hidden = false; return; }
+      btn.disabled = true; err.hidden = true;
+      rpc("kerst_add_wish", { p_token: token, p_person_id: personId, p_title: t, p_url: u || null })
+        .then(load)
+        .catch(function (e) { err.textContent = e.message; err.hidden = false; btn.disabled = false; });
+    } }, [el("div", { class: "fields" }, [title, url]), btn, err]);
+    return form;
+  }
+
+  function fold(person, editable) {
+    var n = wishesOf(person.id).length;
+    var d = el("details", null, [
+      el("summary", null, [
+        el("span", { text: person.name }),
+        el("span", { class: "count", text: n === 1 ? "1 wens" : n + " wensen" })
+      ]),
+      el("div", { class: "inner" }, [wishList(person.id, editable), editable ? addForm(person.id) : null])
+    ]);
+    d.open = !!state.open[person.id];
+    d.addEventListener("toggle", function () { state.open[person.id] = d.open; });
+    return d;
+  }
+
+  function showError(msg) {
+    var s = document.getElementById("status");
+    if (s) { s.textContent = msg; s.className = "error"; }
+  }
+
+  function render() {
+    var d = state.data, me = d.me;
+    var kids = d.people.filter(function (p) { return p.kind === "child"; });
+    var others = d.people.filter(function (p) { return p.kind === "adult" && p.id !== me.id; });
+
+    var header = el("header", null, [
+      el("span", { class: "eyebrow", text: "Kerst 2026" }),
+      el("h1", { text: "Dag " + me.name }),
+      el("p", { id: "status", text: "Dit is jouw persoonlijke pagina. Deel deze link met niemand." })
+    ]);
+
+    var lots = el("section", null, [el("h2", { text: "Jouw lootjes" })]);
+    if (!state.revealed) {
+      lots.appendChild(el("p", { text: "Kijkt er niemand mee over je schouder?" }));
+      lots.appendChild(el("button", { class: "primary reveal", type: "button", text: "Toon mijn lootjes",
+        onclick: function () { state.revealed = true; render(); } }));
+    } else {
+      d.draws.forEach(function (p) {
+        lots.appendChild(el("div", { class: "card lot" }, [
+          el("div", { class: "row" }, [
+            el("p", { class: "lot-name", text: p.name }),
+            el("span", { class: "tag " + p.kind, text: p.kind === "child" ? "kind" : "volwassene" })
+          ]),
+          wishList(p.id, false)
+        ]));
+      });
+      lots.appendChild(el("button", { class: "ghost reveal", type: "button", text: "Verberg",
+        onclick: function () { state.revealed = false; render(); } }));
+    }
+
+    var mine = el("section", null, [
+      el("h2", { text: "Mijn verlanglijstje" }),
+      el("p", { text: "Wie jou getrokken heeft, ziet dit lijstje. Een link plakken mag ook." }),
+      el("div", { class: "card" }, [wishList(me.id, true), addForm(me.id)])
+    ]);
+
+    var kidSec = el("section", null, [
+      el("h2", { text: "Lijstjes van de kinderen" }),
+      el("p", { text: "Elke volwassene kan deze lijstjes aanvullen." }),
+      el("div", { class: "stack" }, kids.map(function (k) { return fold(k, true); }))
+    ]);
+
+    var otherSec = el("section", null, [
+      el("h2", { text: "Lijstjes van de anderen" }),
+      el("div", { class: "stack" }, others.map(function (p) { return fold(p, false); }))
+    ]);
+
+    // Keep what was typed but not yet sent.
+    var drafts = {};
+    Array.prototype.forEach.call(app.querySelectorAll("form.add input"), function (i) { if (i.value) drafts[i.id] = i.value; });
+    app.replaceChildren(header, lots, mine, kidSec, otherSec);
+    Object.keys(drafts).forEach(function (id) { var i = document.getElementById(id); if (i) i.value = drafts[id]; });
+  }
+
+  function load() {
+    return rpc("kerst_me", { p_token: token }).then(function (data) {
+      if (!data) {
+        showError("Deze link is niet geldig. Open de persoonlijke link die je kreeg.");
+        return;
+      }
+      // Clear the fields of a wish that was just saved.
+      Array.prototype.forEach.call(app.querySelectorAll("form.add"), function (f) {
+        var b = f.querySelector("button");
+        if (b && b.disabled) f.reset();
+      });
+      state.data = data;
+      render();
+    });
+  }
+
+  if (!token) {
+    showError("Open de persoonlijke link die je kreeg. Zonder die link is hier niets te zien.");
+  } else {
+    load().catch(function (e) { showError(e.message || "De pagina kon niet laden. Probeer het later opnieuw."); });
+  }
+})();
+</script>
+</body>
+</html>
